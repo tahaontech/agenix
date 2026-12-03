@@ -27,7 +27,7 @@
     "smoke:bun": "bun tests/smoke/runtime-smoke.mjs",
     "changeset": "changeset",
     "version": "changeset version",
-    "release": "pnpm run build && changeset publish --provenance",
+    "release": "pnpm run build && changeset publish",
     "clean": "node -e \"import('node:fs').then(fs=>{for(const p of ['dist','.turbo'])fs.rmSync(p,{recursive:true,force:true})})\"",
     "sbom": "npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --ignore-npm-errors --output-file sbom.json",
     "license:check": "pnpm dlx license-checker@25.0.1 --summary",

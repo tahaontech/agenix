@@ -35,7 +35,7 @@ jobs:
       - name: Version packages
         run: pnpm changeset version
       - name: Publish (provenance + integrity)
-        run: pnpm changeset publish --provenance
+        run: pnpm changeset publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
       # do not publish while mandatory security/compat checks fail
