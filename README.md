@@ -32,6 +32,33 @@ See [docs/architecture.md](./docs/architecture.md),
 [docs/package-boundaries.md](./docs/package-boundaries.md), and
 [CONTRIBUTING.md](./CONTRIBUTING.md).
 
+## Install
+
+The CLI is published to the public **npmjs** registry as
+**`@agenix/cli`** (binary `agenix`).
+
+Install it with **npm** (no pnpm needed):
+
+```sh
+npm install -g @agenix/cli   # global install
+agenix --help
+```
+
+Or run it once without installing:
+
+```sh
+npx @agenix/cli --help
+```
+
+Or add it as a project dependency:
+
+```sh
+npm install @agenix/cli
+npx agenix --help
+```
+
+Requires **Node.js 26 LTS** (Bun 1.4 also supported).
+
 ## Build & test
 
 ```sh
