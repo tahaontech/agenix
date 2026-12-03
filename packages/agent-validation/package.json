@@ -1,6 +1,6 @@
 {
   "name": "@agenix/agent-validation",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "agent-validation",
   "license": "Apache-2.0",
   "type": "module",

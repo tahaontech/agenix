@@ -1,6 +1,6 @@
 {
   "name": "@agenix/database",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Database adapter registry + runtime-neutral persistence abstraction. Integrates existing ORMs; no custom ORM.",
   "license": "Apache-2.0",
   "type": "module",

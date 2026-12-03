@@ -1,6 +1,6 @@
 {
   "name": "@agenix/http-client",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Typed API client generated from shared @agenix/contracts.",
   "license": "Apache-2.0",
   "type": "module",

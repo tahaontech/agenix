@@ -1,6 +1,6 @@
 {
   "name": "@agenix/observability",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "observability",
   "license": "Apache-2.0",
   "type": "module",

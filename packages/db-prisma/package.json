@@ -1,6 +1,6 @@
 {
   "name": "@agenix/db-prisma",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Prisma 7 adapter (P2). Official @prisma/client + prisma. Native inferred PrismaClient preserved.",
   "license": "Apache-2.0",
   "type": "module",

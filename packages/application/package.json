@@ -1,6 +1,6 @@
 {
   "name": "@agenix/application",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Runtime-neutral application composition and lifecycle.",
   "license": "Apache-2.0",
   "type": "module",

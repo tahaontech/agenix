@@ -1,6 +1,6 @@
 {
   "name": "@agenix/backend-hono",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Hono-backed HTTP implementation of @agenix/backend.",
   "license": "Apache-2.0",
   "type": "module",

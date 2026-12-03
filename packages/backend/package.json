@@ -1,6 +1,6 @@
 {
   "name": "@agenix/backend",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Runtime-neutral HTTP backend abstraction (routes, controllers, middleware, validation, errors, request-scoped DI, OpenAPI).",
   "license": "Apache-2.0",
   "type": "module",

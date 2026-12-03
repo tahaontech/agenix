@@ -1,6 +1,6 @@
 {
   "name": "@agenix/frontend-tanstack",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "TanStack Router + TanStack Query integration for @agenix/frontend.",
   "license": "Apache-2.0",
   "type": "module",

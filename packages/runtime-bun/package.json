@@ -1,6 +1,6 @@
 {
   "name": "@agenix/runtime-bun",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Bun 1.4 runtime adapter.",
   "license": "Apache-2.0",
   "type": "module",

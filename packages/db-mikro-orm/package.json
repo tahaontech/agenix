@@ -1,6 +1,6 @@
 {
   "name": "@agenix/db-mikro-orm",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "MikroORM adapter (P2). SQLite/PostgreSQL/MySQL/MongoDB via official @mikro-orm. Native EntityManager preserved.",
   "license": "Apache-2.0",
   "type": "module",

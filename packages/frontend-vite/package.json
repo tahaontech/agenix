@@ -1,6 +1,6 @@
 {
   "name": "@agenix/frontend-vite",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Vite 8 integration + dev proxy + env separation for frontend apps.",
   "license": "Apache-2.0",
   "type": "module",

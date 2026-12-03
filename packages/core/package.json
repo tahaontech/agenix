@@ -1,6 +1,6 @@
 {
   "name": "@agenix/core",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Runtime-neutral core primitives for the framework.",
   "license": "Apache-2.0",
   "type": "module",

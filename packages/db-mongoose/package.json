@@ -1,6 +1,6 @@
 {
   "name": "@agenix/db-mongoose",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "MongoDB + Mongoose adapter (NoSQL). Preserves native Mongoose client; not forced into SQL interface.",
   "license": "Apache-2.0",
   "type": "module",

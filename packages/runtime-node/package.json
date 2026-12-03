@@ -1,6 +1,6 @@
 {
   "name": "@agenix/runtime-node",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Node.js 26 LTS runtime adapter.",
   "license": "Apache-2.0",
   "type": "module",
