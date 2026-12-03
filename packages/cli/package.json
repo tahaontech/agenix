@@ -19,7 +19,8 @@
   ],
   "sideEffects": false,
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "build": "pnpm exec tsdown",
@@ -28,7 +29,7 @@
     "test": "pnpm exec vitest run",
     "package:publint": "pnpm exec publint",
     "package:attw": "pnpm exec attw --pack --profile esm-only",
-    "package:validate": "pnpm run package:publint \u0026\u0026 pnpm run package:attw"
+    "package:validate": "pnpm run package:publint && pnpm run package:attw"
   },
   "dependencies": {
     "@agenix/application": "workspace:*",

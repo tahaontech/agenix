@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@changesets/config@3.1.0/schema.json",
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
@@ -7,7 +7,22 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": [],
+  "bumpVersionsWithWorkspaceProtocolOnly": true,
+  "ignore": [
+    "agenix",
+    "@agenix/eslint-config",
+    "@agenix/prettier-config",
+    "@agenix/tsconfig",
+    "@agenix/vitest-config",
+    "@agenix/smoke-tests",
+    "@agenix/fullstack-example",
+    "@agenix/production-example",
+    "examples-two-modules"
+  ],
+  "privatePackages": {
+    "version": false,
+    "tag": false
+  },
   "___experimentalUnsafeOptions_WILL_CHANGE_IN_PATCH": {
     "onlyUpdatePeerDependentsWhenOutOfRange": true
   }

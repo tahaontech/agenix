@@ -6,18 +6,34 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # let Changesets open + push the "version packages" commit/PR
-  pull-requests: write # let Changesets open the release PR
-  id-token: write # npm provenance + OIDC trusted publishing
+  contents: read
 
 concurrency:
-  group: publish-${{ github.ref }}
+  group: agenix-npm-release
   cancel-in-progress: false
 
 jobs:
-  publish:
+  release:
     name: Version + publish @agenix/* to npmjs
     runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event.repository.fork == false
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
+    environment:
+      name: npm-publish
+    env:
+      CI: "true"
+      NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+      RELEASE_REGISTRY: https://registry.npmjs.org/
+      RELEASE_MAX_RETRIES: "5"
+      RELEASE_BASE_DELAY_MS: "2000"
+      RELEASE_MAX_DELAY_MS: "60000"
+      RELEASE_PACKAGE_DELAY_MS: "250"
+      RELEASE_PUBLISH_WAIT_TIMEOUT_MS: "120000"
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,10 +50,22 @@ jobs:
         with:
           node-version: 26
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+          registry-url: https://registry.npmjs.org/
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Verify npm authentication (no secrets printed)
+        run: pnpm release:auth-check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Validate package manifests and dependency order
+        run: pnpm release:verify
 
       - name: Create release PR or publish to npmjs
         uses: changesets/action@v1
@@ -48,8 +76,6 @@ jobs:
           title: "chore: version packages"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # npmjs registry auth. Set NPM_TOKEN in repo Settings > Secrets.
-          # Automation token with publish access to the `@agenix` scope.
-          # (OIDC trusted publishing can replace this once configured on npmjs.)
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Push release git tags
+        run: git push origin --tags || echo "no tags to push"
