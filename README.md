@@ -1,0 +1,72 @@
+# Agenix — The Agent-First Application Framework — Milestone 1
+
+Open-source, **agent-first TypeScript full-stack framework**. Milestone 1
+establishes the complete repository foundation; **no application features are
+implemented yet**.
+
+- **pnpm** monorepo with **Turborepo** (dependency-aware, cached builds).
+- **TypeScript 7 stable**, `strict`, `exactOptionalPropertyTypes`,
+  `noUncheckedIndexedAccess`, `noUnusedLocals`, `noUnusedParameters`.
+- **ESM-first** packages with **explicit package exports**; no internal
+  cross-package imports; **no circular dependencies**.
+- **Node.js 26 LTS** and **Bun 1.4** support through **separate, identical
+  runtime adapters**.
+- Shared **TypeScript / ESLint / Prettier / Vitest** configs.
+- **Changesets** for independent package versioning.
+- **Apache-2.0** licensing.
+
+## Packages
+
+| Package                | Scope                   | Purpose                                                                                   | Runtime              |
+| ---------------------- | ----------------------- | ----------------------------------------------------------------------------------------- | -------------------- |
+| `@agenix/core`         | `packages/core`         | Runtime-neutral core primitives (`RuntimeAdapter`, `FrameworkError`, `RuntimeName`)       | neutral              |
+| `@agenix/application`  | `packages/application`  | Application composition + lifecycle shell                                                 | neutral              |
+| `@agenix/config`       | `packages/config`       | Configuration model + merge (`ConfigMap`, `ConfigSource`, `mergeConfig`, `resolveConfig`) | neutral              |
+| `@agenix/diagnostics`  | `packages/diagnostics`  | Diagnostics model (`Diagnostic`, `DiagnosticSink`, `DiagnosticCollector`)                 | neutral              |
+| `@agenix/di`           | `packages/di`           | Dependency injection (`Container`, `Token`, `token`, `Lifetime`)                          | neutral              |
+| `@agenix/runtime-node` | `packages/runtime-node` | Node.js 26 adapter (`createRuntime`, `runtime`, `RUNTIME_NAME`)                           | Node.js 26           |
+| `@agenix/runtime-bun`  | `packages/runtime-bun`  | Bun 1.4 adapter (identical interface)                                                     | Bun 1.4              |
+| `@agenix/cli`          | `packages/cli`          | CLI shell + `agenix` bin                                                                  | Node.js 26 + Bun 1.4 |
+
+See [docs/architecture.md](./docs/architecture.md),
+[docs/package-boundaries.md](./docs/package-boundaries.md), and
+[CONTRIBUTING.md](./CONTRIBUTING.md).
+
+## Build & test
+
+```sh
+corepack enable
+pnpm install
+pnpm check            # build + typecheck + lint + test
+pnpm boundaries       # dependency boundary validation
+pnpm package:validate # publint + arethetypeswrong
+pnpm smoke            # identical smoke test on Node.js and Bun
+```
+
+## Layout
+
+```
+.
+├── packages/                 # published @agenix/* packages
+│   ├── core/
+│   ├── application/
+│   ├── config/
+│   ├── diagnostics/
+│   ├── di/
+│   ├── runtime-node/
+│   ├── runtime-bun/
+│   └── cli/
+├── tools/                    # shared private config packages
+│   ├── tsconfig/
+│   ├── eslint-config/
+│   ├── prettier-config/
+│   └── vitest-config/
+├── tests/smoke/              # shared Node + Bun runtime smoke test
+├── docs/                     # architecture documentation
+├── .changeset/               # Changesets
+└── .github/workflows/        # CI
+```
+
+## License
+
+Apache-2.0. See [LICENSE](./LICENSE).

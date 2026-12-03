@@ -1,0 +1,17 @@
+{
+  "name": "examples-two-modules",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Runnable example: two modules with injected services.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "start": "node main.mjs",
+    "start:bun": "bun main.mjs"
+  },
+  "dependencies": {
+    "@agenix/application": "workspace:*",
+    "@agenix/core": "workspace:*",
+    "@agenix/di": "workspace:*"
+  }
+}

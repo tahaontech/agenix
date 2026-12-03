@@ -1,0 +1,52 @@
+{
+  "name": "@agenix/frontend-react",
+  "version": "0.0.0",
+  "description": "React 19.3 bindings for @agenix/frontend.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm exec tsdown",
+    "typecheck": "pnpm exec tsc --noEmit",
+    "lint": "pnpm exec eslint .",
+    "test": "pnpm exec vitest run",
+    "package:publint": "pnpm exec publint",
+    "package:attw": "pnpm exec attw --pack --profile esm-only",
+    "package:validate": "pnpm run package:publint && pnpm run package:attw"
+  },
+  "dependencies": {
+    "@agenix/frontend": "workspace:*",
+    "@hookform/resolvers": "7.0.10",
+    "@radix-ui/react-dialog": "1.3.1",
+    "react-hook-form": "7.92.0"
+  },
+  "peerDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@agenix/eslint-config": "workspace:*",
+    "@agenix/tsconfig": "workspace:*",
+    "@agenix/vitest-config": "workspace:*",
+    "@types/react": "19.0.2",
+    "@types/react-dom": "19.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "agenix",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Agenix — The Agent-First Application Framework",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint -- --fix",
+    "test": "turbo run test",
+    "check": "pnpm run build && pnpm run typecheck && pnpm run lint && pnpm run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "boundaries": "depcruise packages tools tests --config .dependency-cruiser.cjs",
+    "package:validate": "turbo run package:validate",
+    "package:publint": "turbo run package:publint",
+    "package:attw": "turbo run package:attw",
+    "smoke": "pnpm run smoke:node && pnpm run smoke:bun",
+    "smoke:node": "node tests/smoke/runtime-smoke.mjs",
+    "smoke:bun": "bun tests/smoke/runtime-smoke.mjs",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "pnpm run build && changeset publish --provenance",
+    "clean": "node -e \"import('node:fs').then(fs=>{for(const p of ['dist','.turbo'])fs.rmSync(p,{recursive:true,force:true})})\"",
+    "sbom": "npx --yes @cyclonedx/cyclonedx-npm@7.0.1 --ignore-npm-errors --output-file sbom.json",
+    "license:check": "pnpm dlx license-checker@25.0.1 --summary",
+    "release:sbom": "pnpm sbom"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@changesets/cli": "3.1.0",
+    "@agenix/eslint-config": "workspace:*",
+    "@agenix/prettier-config": "workspace:*",
+    "@agenix/tsconfig": "workspace:*",
+    "@agenix/vitest-config": "workspace:*",
+    "dependency-cruiser": "18.9.0",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "publint": "0.3.25",
+    "turbo": "2.11.13",
+    "typescript": "7.0.2"
+  }
+}

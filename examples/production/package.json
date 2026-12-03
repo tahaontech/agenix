@@ -1,0 +1,38 @@
+{
+  "name": "@agenix/production-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm exec tsdown",
+    "typecheck": "pnpm exec tsc --noEmit",
+    "lint": "pnpm exec eslint .",
+    "test": "pnpm exec vitest run"
+  },
+  "dependencies": {
+    "@agenix/application": "workspace:*",
+    "@agenix/database": "workspace:*",
+    "@agenix/db-drizzle": "workspace:*",
+    "@agenix/di": "workspace:*",
+    "@agenix/auth": "workspace:*",
+    "@agenix/authorization": "workspace:*",
+    "@agenix/cache": "workspace:*",
+    "@agenix/queue": "workspace:*",
+    "@agenix/workers": "workspace:*",
+    "@agenix/events": "workspace:*",
+    "@agenix/scheduler": "workspace:*",
+    "@agenix/realtime": "workspace:*",
+    "@agenix/storage": "workspace:*",
+    "@agenix/observability": "workspace:*",
+    "@agenix/backend-hono": "workspace:*"
+  },
+  "devDependencies": {
+    "@agenix/eslint-config": "workspace:*",
+    "@agenix/tsconfig": "workspace:*",
+    "@agenix/vitest-config": "workspace:*",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2",
+    "@types/node": "26.0.0"
+  }
+}

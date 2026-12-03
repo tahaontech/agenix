@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+.env
+.env.local
+CHANGESET_OUTPUT.*
+.pnpm-store/
+
+sbom.json
+
+.env

@@ -1,0 +1,50 @@
+{
+  "name": "@agenix/db-drizzle",
+  "version": "0.0.0",
+  "description": "Drizzle ORM adapter. SQLite + PostgreSQL + MySQL. Preserves native inferred Drizzle client.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm exec tsdown",
+    "typecheck": "pnpm exec tsc --noEmit",
+    "lint": "pnpm exec eslint .",
+    "test": "pnpm exec vitest run",
+    "package:publint": "pnpm exec publint",
+    "package:attw": "pnpm exec attw --pack --profile esm-only",
+    "package:validate": "pnpm run package:publint && pnpm run package:attw"
+  },
+  "dependencies": {
+    "@agenix/database": "workspace:*",
+    "drizzle-orm": "0.45.4"
+  },
+  "devDependencies": {
+    "@agenix/eslint-config": "workspace:*",
+    "@agenix/tsconfig": "workspace:*",
+    "@agenix/vitest-config": "workspace:*",
+    "@libsql/client": "0.18.0",
+    "@testcontainers/mysql": "12.2.2",
+    "@testcontainers/postgresql": "12.2.2",
+    "@types/node": "26.0.0",
+    "drizzle-kit": "0.31.11",
+    "mysql2": "3.26.0",
+    "postgres": "4.2.0",
+    "testcontainers": "12.2.2",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

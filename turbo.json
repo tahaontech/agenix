@@ -1,0 +1,37 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["tools/tsconfig/base.json", "tools/**", ".dependency-cruiser.cjs"],
+  "globalEnv": ["NODE_ENV", "CI"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"],
+      "inputs": ["$TURBO_DEFAULT$", "!dist/**", "!.turbo/**"]
+    },
+    "typecheck": {
+      "dependsOn": ["build", "^build"],
+      "outputs": []
+    },
+    "lint": {
+      "dependsOn": ["^build"],
+      "outputs": []
+    },
+    "test": {
+      "dependsOn": ["build", "^build"],
+      "outputs": ["coverage/**"],
+      "inputs": ["$TURBO_DEFAULT$", "!dist/**", "!coverage/**"]
+    },
+    "package:validate": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
+    "package:publint": {
+      "dependsOn": ["build"],
+      "outputs": []
+    },
+    "package:attw": {
+      "dependsOn": ["build"],
+      "outputs": []
+    }
+  }
+}

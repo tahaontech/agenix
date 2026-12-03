@@ -1,0 +1,22 @@
+packages:
+  - packages/*
+  - tools/*
+  - tests/*
+  - examples/*
+
+# Pin exact versions; no floating ranges. Lockfile is committed.
+savePrefix: ""
+strictPeerDependencies: true
+autoInstallPeers: true
+dedupePeerDependents: true
+linkWorkspacePackages: true
+preferWorkspacePackages: true
+verifyDepsBeforeRun: false
+minimumReleaseAgeExclude:
+  - "@playwright/test@1.65.2"
+  - playwright-core@1.65.2
+  - playwright@1.65.2
+  - "@casl/ability@7.1.4"
+  - "@aws-sdk/client-s3@3.1183.0"
+allowBuilds:
+  esbuild: true

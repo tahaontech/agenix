@@ -1,0 +1,17 @@
+{
+  "name": "@agenix/smoke-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared runtime smoke test executed identically on Node.js and Bun.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@agenix/application": "workspace:*",
+    "@agenix/config": "workspace:*",
+    "@agenix/core": "workspace:*",
+    "@agenix/di": "workspace:*",
+    "@agenix/diagnostics": "workspace:*",
+    "@agenix/runtime-bun": "workspace:*",
+    "@agenix/runtime-node": "workspace:*"
+  }
+}

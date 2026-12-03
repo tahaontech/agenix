@@ -1,0 +1,6 @@
+{
+  "name": "vuln-app",
+  "dependencies": {
+    "left-pad": "1.0.0"
+  }
+}

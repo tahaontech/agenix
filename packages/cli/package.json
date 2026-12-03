@@ -1,0 +1,62 @@
+{
+  "name": "@agenix/cli",
+  "version": "0.0.0",
+  "description": "Framework command-line interface.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "agenix": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm exec tsdown",
+    "typecheck": "pnpm exec tsc --noEmit",
+    "lint": "pnpm exec eslint .",
+    "test": "pnpm exec vitest run",
+    "package:publint": "pnpm exec publint",
+    "package:attw": "pnpm exec attw --pack --profile esm-only",
+    "package:validate": "pnpm run package:publint \u0026\u0026 pnpm run package:attw"
+  },
+  "dependencies": {
+    "@agenix/application": "workspace:*",
+    "@agenix/config": "workspace:*",
+    "@agenix/core": "workspace:*",
+    "@agenix/diagnostics": "workspace:*",
+    "citty": "0.2.2",
+    "@agenix/database": "workspace:*",
+    "@agenix/agent-mcp": "workspace:*",
+    "@agenix/agent-skills": "workspace:*",
+    "@agenix/security-scanners": "workspace:*",
+    "@agenix/security": "workspace:*",
+    "@agenix/compiler": "workspace:*",
+    "@agenix/graph": "workspace:*",
+    "@agenix/metadata": "workspace:*",
+    "@agenix/build": "workspace:*",
+    "@agenix/generators": "workspace:*",
+    "@agenix/devtools": "workspace:*",
+    "@agenix/testing": "workspace:*",
+    "@agenix/deployment": "workspace:*"
+  },
+  "devDependencies": {
+    "@agenix/eslint-config": "workspace:*",
+    "@agenix/tsconfig": "workspace:*",
+    "@agenix/vitest-config": "workspace:*",
+    "@types/node": "26.0.0",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

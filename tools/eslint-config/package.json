@@ -1,0 +1,21 @@
+{
+  "name": "@agenix/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared ESLint 10 + typescript-eslint flat configuration.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint-config-prettier": "10.1.9",
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "typescript-eslint": "8.74.0"
+  },
+  "peerDependencies": {
+    "eslint": "10.16.0"
+  }
+}

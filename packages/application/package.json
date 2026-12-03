@@ -1,0 +1,44 @@
+{
+  "name": "@agenix/application",
+  "version": "0.0.0",
+  "description": "Runtime-neutral application composition and lifecycle.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "pnpm exec tsdown",
+    "typecheck": "pnpm exec tsc --noEmit",
+    "lint": "pnpm exec eslint .",
+    "test": "pnpm exec vitest run",
+    "package:publint": "pnpm exec publint",
+    "package:attw": "pnpm exec attw --pack --profile esm-only",
+    "package:validate": "pnpm run package:publint && pnpm run package:attw"
+  },
+  "dependencies": {
+    "@agenix/config": "workspace:*",
+    "@agenix/core": "workspace:*",
+    "@agenix/di": "workspace:*",
+    "@agenix/diagnostics": "workspace:*"
+  },
+  "devDependencies": {
+    "@agenix/eslint-config": "workspace:*",
+    "@agenix/tsconfig": "workspace:*",
+    "@agenix/vitest-config": "workspace:*",
+    "tsdown": "0.23.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
