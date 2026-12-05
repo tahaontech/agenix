@@ -59,6 +59,37 @@ npx agenix --help
 
 Requires **Node.js 26 LTS** (Bun 1.4 also supported).
 
+## Usage: generate a project + open in Claude or OpenCode
+
+Scaffold a new agent-first project with `agenix new`, then open it in your
+coding agent. Core project is identical; only agent integration differs.
+
+```sh
+# OpenCode (writes AGENTS.md + opencode.json)
+npx @agenix/cli new my-app --opencode
+
+# Claude Code (writes CLAUDE.md + .claude/)
+npx @agenix/cli new my-app --claude
+
+# or --codex | --agent <id> | --agent none | --no-interactive
+```
+
+```sh
+cd my-app
+npm install
+```
+
+Generated project: `package.json` (`@agenix/core`, `@agenix/application`,
+`@agenix/cli` + `agenix dev/build/start/test` scripts), `src/index.ts`
+(`defineApp`/`defineModule`), `agenix.config.ts`, `tsconfig.json`, `.gitignore`,
+agent instructions, `.agenix/project.json` metadata. It refuses to overwrite an
+existing directory.
+
+**OpenCode:** `opencode my-app` — `opencode.json` already registers read-only
+MCP server `agenix` (`agenix agent --mcp`, `@agenix/agent-mcp`).
+**Claude:** `cd my-app && claude` — `CLAUDE.md` + `.claude/settings.json` wire
+the same `agenix agent --mcp` MCP server.
+
 ## Build & test
 
 ```sh
